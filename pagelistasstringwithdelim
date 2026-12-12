@@ -1,0 +1,25 @@
+if (pageList == null || pageList.size() == 0
+        || fieldNames == null || fieldNames.trim().length() == 0) {
+    return "";
+}
+
+String sep = (delimiter == null || delimiter.length() == 0) ? ";" : delimiter;
+String[] fields = fieldNames.split(",");
+StringBuilder result = new StringBuilder();
+
+for (int index = 1; index <= pageList.size(); index++) {
+    ClipboardPage thisPage = pageList.getPageValue(index);
+
+    for (int f = 0; f < fields.length; f++) {
+        String field = fields[f].trim();
+        if (field.length() == 0) {
+            continue;
+        }
+        if (result.length() > 0) {
+            result.append(sep);
+        }
+        result.append(field).append("=").append(thisPage.getString(field));
+    }
+}
+
+return result.toString();
