@@ -1,0 +1,18 @@
+Builds a single string from selected fields on every page of a page list.
+For each page, in list order, it reads each field named in fieldNames
+and outputs name=value pairs joined by the delimiter.
+
+Returns an empty string if the page list is null or empty, or if
+fieldNames is blank. If delimiter is blank, ";" is used.
+
+Example:
+@CRDFW:FullPageListasString(.CoverageCaseList.CoverageCase, "CaseID,Status,ProductName", ";")
+
+Returns:
+CaseID=2607351;Status=C;ProductName=HUMIRA 40MG/0.8ML SYRINGEKIT;CaseID=2607352;Status=C;ProductName=HUMIRA 40MG/0.8ML SYRINGEKIT
+
+Notes:
+- Field names are case-sensitive and must match the properties on the page.
+- A field missing from a page appears with an empty value (Field=).
+- Pass only single-value fields. Embedded pages and page lists are not supported.
+- The same delimiter separates fields and pages.
