@@ -6,7 +6,7 @@ Returns an empty string if the page list is null or empty, or if
 fieldNames is blank. If delimiter is blank, ";" is used.
 
 Example:
-@CRDFW:FullPageListasString(.CoverageCaseList.CoverageCase, "CaseID,Status,ProductName", ";")
+@CRDFW:FullPageListasString(.CoverageCaseList.CoverageCase, "CaseID,Status,ProductName:ProductInfo", ";")
 
 Returns:
 CaseID=2607351;Status=C;ProductName=HUMIRA 40MG/0.8ML SYRINGEKIT;CaseID=2607352;Status=C;ProductName=HUMIRA 40MG/0.8ML SYRINGEKIT
